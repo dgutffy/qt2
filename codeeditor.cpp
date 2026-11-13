@@ -139,18 +139,22 @@ void CodeEditor::updateLineNumberAreaWidth(int /*newBlockCount*/)
 
 void CodeEditor::highlightCurrentLine()
 {
-    QList<QTextEdit::ExtraSelection> extraSelections;
+    // 只用重绘方式画当前行背景，避免 ExtraSelection 覆盖字符格式（字体颜色会被吃掉）
+    if (!isReadOnly())
+        viewport()->update();
+}
 
+void CodeEditor::paintEvent(QPaintEvent *event)
+{
+    // 先画当前行底色，再交给基类绘制文本，文本的字体颜色/背景色不受影响
     if (!isReadOnly()) {
-        QTextEdit::ExtraSelection selection;
-        selection.format.setBackground(m_currentLineColor);
-        selection.format.setProperty(QTextFormat::FullWidthSelection, true);
-        selection.cursor = textCursor();
-        selection.cursor.clearSelection();
-        extraSelections.append(selection);
+        QPainter painter(viewport());
+        QTextBlock block = textCursor().block();
+        QRectF r = blockBoundingGeometry(block).translated(contentOffset());
+        painter.fillRect(QRectF(0, r.top(), viewport()->width(), r.height()),
+                         m_currentLineColor);
     }
-
-    setExtraSelections(extraSelections);
+    QPlainTextEdit::paintEvent(event);
 }
 
 void CodeEditor::updateLineNumberArea(const QRect &rect, int dy)

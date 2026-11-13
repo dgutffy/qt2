@@ -3,6 +3,7 @@
 #include <QFile>
 #include <QIcon>
 #include <QLineEdit>
+#include <QTextBlock>
 #include <QFont>
 #include <QMessageBox>
 #include <QPushButton>
@@ -64,8 +65,7 @@ int main(int argc, char *argv[])
         QIcon::setThemeSearchPaths(paths);
         QIcon::setThemeName("Humanity");
     }
-    QFont font("Noto Sans CJK SC", 10);
-    app.setFont(font);
+    // 不调用 setFont：QPlainTextEdit 的字符格式会与全局字体冲突，导致颜色设置不生效
 
     const QString outDir = argc > 1 ? QString(argv[1]) : QString("shots");
     QDir().mkpath(outDir);
@@ -85,11 +85,12 @@ int main(int argc, char *argv[])
     QTextCursor cursor = editor->textCursor();
     cursor.setPosition(0);
     cursor.movePosition(QTextCursor::EndOfBlock, QTextCursor::KeepAnchor);
+    editor->setEditorBackground(QColor("#fbfbf7"));
     QTextCharFormat fmt;
     fmt.setForeground(QColor("#c0392b"));
     fmt.setBackground(QColor("#fdf2c8"));
     cursor.mergeCharFormat(fmt);
-    editor->setEditorBackground(QColor("#fbfbf7"));
+    editor->setTextCursor(cursor);
     cursor.clearSelection();
     editor->setTextCursor(cursor);
     saveWidget(&window, outDir + "/02_format_demo.png");
