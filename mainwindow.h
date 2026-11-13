@@ -109,3 +109,4 @@ private:
 };
 
 #endif // MAINWINDOW_H
+//（注：内容由AI生成）

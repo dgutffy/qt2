@@ -1,12 +1,13 @@
-# 构建产物
-*.o
-moc_*.cpp
-moc_*.h
-qrc_*.cpp
-ui_*.h
-Makefile
-.qmake.stash
-TextEditor
-test/tst_texteditor
-shots_tool/shots
 build-*/
+*.pro.user
+*.pro.user.*
+*.o
+*.obj
+*.exe
+Makefile*
+.qmake.stash
+debug/
+release/
+moc_*
+ui_*.h
+qrc_*

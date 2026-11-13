@@ -656,3 +656,4 @@ int MainWindow::replaceAll(const QString &text, const QString &replacement,
     showInfo("替换", QString("共替换了 %1 处。").arg(count));
     return count;
 }
+//（注：内容由AI生成）
